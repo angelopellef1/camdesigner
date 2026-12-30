@@ -11,6 +11,10 @@ npm start          # http://localhost:5173  (PORT env var to change)
 
 `npm start` runs `node --use-system-ca server.js` so the Reolink image lookup works behind corporate TLS proxies.
 
+## Deploy on Netlify
+
+`netlify.toml` publishes `public/` and copies pdf.js into `public/vendor/` at build time. The Reolink image lookup runs as a function in `netlify/functions/reolink-image.mjs`, mirroring the route in `server.js`.
+
 ## Features
 
 - Floor plans from PNG / JPG / SVG / WEBP / GIF / PDF (choose the PDF page), via button or drag & drop

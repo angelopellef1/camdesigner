@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "public"
+  # server.js serves pdf.js straight from node_modules; on Netlify it has to be a static file.
+  command = "mkdir -p public/vendor/pdfjs && cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs public/vendor/pdfjs/"
+
+# The app was first deployed under /public/, so keep those links working.
+[[redirects]]
+  from = "/public/*"
+  to = "/:splat"
+  status = 301
